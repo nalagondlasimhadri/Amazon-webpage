@@ -92,7 +92,7 @@ function updateCartQuantity() {
     },2000);
 
 
-     const previousTimeoutId = addedMessageTimeouts[productId];
+     const previousTimeoutId = addedMessageTimeout[productId];
 
  if(previousTimeoutId) {
        clearTimeout(previousTimeoutId);
