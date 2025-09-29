@@ -1,4 +1,9 @@
-export let cart = JSON.parse(localStorage.getItem('cart'));
+export let  cart;
+
+loadFromStorage();
+
+function loadFromStorage() {
+   cart = JSON.parse(localStorage.getItem('cart'));
 
 if(!cart) {
    cart =  [{
@@ -14,8 +19,7 @@ if(!cart) {
 
 }
 
-
- 
+}
 
 function saveTostorage() {
    localStorage.setItem('cart', JSON.stringify(cart))};
