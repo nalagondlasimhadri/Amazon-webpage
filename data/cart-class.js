@@ -1,16 +1,16 @@
 class Cart {
     cartItems;
-    localStorageKey;
+    #localStorageKey;
 
     constructor(localStorageKey) {
-      this.localStorageKey= localStorageKey;
-      this.loadFromStorage(); 
+      this.#localStorageKey= localStorageKey;
+      this.#loadFromStorage(); 
      
     }
 
     
-       loadFromStorage() {
-   this.cartItems = JSON.parse(localStorage.getItem(this.localStorageKey));
+       #loadFromStorage() {
+   this.cartItems = JSON.parse(localStorage.getItem(this.#localStorageKey));
 
 if(!this.cartItems) {
    this.cartItems =  [{
@@ -28,7 +28,7 @@ if(!this.cartItems) {
    }
 
    saveTostorage() {
-   localStorage.setItem(this.localStorageKey, JSON.stringify(this.cart.cartItems))
+   localStorage.setItem(this.#localStorageKey, JSON.stringify(this.cart.cartItems))
   }
    
 
@@ -119,6 +119,8 @@ let matchingItem;
 
 const cart = new Cart('car-oop');
 const businessCart = new Cart('cart-business');
+
+ 
 
  console.log(cart);
  console.log(businessCart);
