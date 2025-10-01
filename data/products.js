@@ -94,16 +94,19 @@ extraInfoHTML() {
     products =  productsData.map((productDetails) => {
   if (productDetails.type === 'clothing') {
     return new Clothing(productDetails);
-  } else if (productDetails.type === 'appliance') {
-    return new Appliance(productDetails);
-  }
+  }   
   return new Product(productDetails) ;
 });
 
 console.log('load products');
+  }).catch((error) => {
+   console.log('unexpected error.Please try again later.');
   });
+
   return promise;
  }
+ 
+
 /*
  loadProductsFetch().then(() => {
    console.log('next step');
@@ -127,10 +130,14 @@ console.log('load products');
 fun();
     }); 
 
+xhr.addEventListener('error', (error) => {
+  console.log('unexpected error.Please try again later');
+});    
+
      xhr.open('GET', 'http://supersimplebackend.dev/products');
      xhr.send();
 }
- 
+  
  
 /*
 export const products = [

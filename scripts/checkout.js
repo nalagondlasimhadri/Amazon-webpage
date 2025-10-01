@@ -7,16 +7,25 @@ import { loadCart } from '../data/cart.js';
 //import '../data/backend-practice.js';
 
  async function loadPage() {
-  
+  try {
+      //throw 'error1';
 
+     await loadProductsFetch();
 
-await loadProductsFetch();
-
-   await new Promise((resolve) => {
+   const value = await new Promise((resolve,reject) => {
+    //throw 'error2';
       loadCart(() =>{
+        //reject('error3');
         resolve();
       });
   });
+
+  } catch (error) {
+    console.log('unexpected error.Please try again later.');
+  }
+
+
+ 
 
    renderOrderSummary();
   renderPaymentSummery(); 
