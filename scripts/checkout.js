@@ -23,11 +23,7 @@ import { loadCart } from '../data/cart.js';
   } catch (error) {
     console.log('unexpected error.Please try again later.');
   }
-
-
- 
-
-   renderOrderSummary();
+  renderOrderSummary();
   renderPaymentSummery(); 
 }
 
