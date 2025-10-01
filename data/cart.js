@@ -100,4 +100,16 @@ let matchingItem;
      matchingItem.deliveryOptionId = deliveryOptionId;
 
      saveTostorage();
+} export function loadCart(fun) {
+     const xhr = new XMLHttpRequest();
+
+    xhr.addEventListener('load', () => {
+       console.log(xhr.response);
+       fun();
+    }); 
+
+     xhr.open('GET', 'http://supersimplebackend.dev/cart');
+     xhr.send();
 }
+ 
+
