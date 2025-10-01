@@ -1,6 +1,14 @@
 import { formatCurrency} from '../scripts/utils/money.js';
+import { loadProducts } from '../data/products.js';
 
 describe('test suite: formatCurrency',() => {
+  
+  beforeAll((done) => {
+    loadProducts(() => {
+      done();
+    });
+  })
+
   it('converts cents into dollers',() => {
     expect(formatCurrency(2095)).toEqual('20.95');
   });
